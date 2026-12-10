@@ -53,3 +53,32 @@ jspm_packages/
 
 # Aider AI Chat
 .aider*
+# Frontend
+node_modules/
+dist/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+env/
+
+# Frappe runtime data
+backend/sites/
+backend/logs/
+
+# Local configuration
+site_config.json
+common_site_config.json
+
+# Database backups
+*.sql
+*.sql.gz
+
+# macOS
+.DS_Store

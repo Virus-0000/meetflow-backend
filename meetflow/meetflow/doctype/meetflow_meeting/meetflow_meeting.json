@@ -1,0 +1,157 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "autoname": "hash",
+ "creation": "2026-12-07 19:19:23.748555",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "meeting_details_section",
+  "meeting_title",
+  "meeting_code",
+  "host",
+  "description",
+  "meeting_configuration_section",
+  "meeting_type",
+  "status",
+  "meeting_schedule_section",
+  "scheduled_start",
+  "started_at",
+  "ended_at",
+  "meeting_statistics_section",
+  "column_break_ufob",
+  "meeting_duration",
+  "total_participants"
+ ],
+ "fields": [
+  {
+   "fieldname": "meeting_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Meeting Title",
+   "reqd": 1
+  },
+  {
+   "fieldname": "meeting_details_section",
+   "fieldtype": "Section Break",
+   "label": "Meeting Details"
+  },
+  {
+   "fieldname": "meeting_code",
+   "fieldtype": "Data",
+   "label": "Meeting Code",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "host",
+   "fieldtype": "Link",
+   "label": "Host",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "meeting_configuration_section",
+   "fieldtype": "Section Break",
+   "label": "Meeting Configuration"
+  },
+  {
+   "default": "Instant",
+   "fieldname": "meeting_type",
+   "fieldtype": "Select",
+   "label": "Meeting Type",
+   "options": "Instant\nScheduled",
+   "reqd": 1
+  },
+  {
+   "default": "Created",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Created\nScheduled\nActive\nCompleted\nCancelled",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "meeting_schedule_section",
+   "fieldtype": "Section Break",
+   "label": "Meeting Schedule"
+  },
+  {
+   "depends_on": "eval:doc.meeting_type == \"Scheduled\"",
+   "fieldname": "scheduled_start",
+   "fieldtype": "Datetime",
+   "label": "Scheduled Start",
+   "mandatory_depends_on": "eval:doc.meeting_type == \"Scheduled\""
+  },
+  {
+   "fieldname": "started_at",
+   "fieldtype": "Datetime",
+   "label": "Started At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ended_at",
+   "fieldtype": "Datetime",
+   "label": "Ended At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "meeting_statistics_section",
+   "fieldtype": "Section Break",
+   "label": "Meeting Statistics"
+  },
+  {
+   "fieldname": "column_break_ufob",
+   "fieldtype": "Column Break",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "meeting_duration",
+   "fieldtype": "Int",
+   "label": "Meeting Duration"
+  },
+  {
+   "default": "0",
+   "fieldname": "total_participants",
+   "fieldtype": "Int",
+   "label": "Total Participants",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-07 19:42:36.103219",
+ "modified_by": "Administrator",
+ "module": "MeetFlow",
+ "name": "MeetFlow Meeting",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
