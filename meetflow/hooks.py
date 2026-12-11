@@ -226,7 +226,7 @@ app_license = "mit"
 
 # Request Events
 # ----------------
-# before_request = ["meetflow.utils.before_request"]
+before_request = ["meetflow.security.before_request"]
 # after_request = ["meetflow.utils.after_request"]
 
 # Job Events
